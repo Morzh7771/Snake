@@ -144,13 +144,13 @@ function moveTail(vector){
             left: playGround.children[i].style.left,
             vector:vector,
         })
-        consol.log(vector)
+        console.log(vector)
         if(vector === 'right'){
             playGround.children[i].style.top = playGround.children[i].style.top
             playGround.children[i].style.left = parseInt(playGround.children[i].style.left) + 10 + 'px'
         }
         i++;
-        if(i < teil.length){
+        if(i < tail.length){
             i = 1;
         }
     }
@@ -160,7 +160,7 @@ function moveTail(vector){
 function createFood() {
     const apple = document.createElement("div");
     apple.classList.add("apple");
-    boddy.append(apple);
+    playGround.append(apple);
     let test = 0
     let x = Math.round(Math.random() * (playGround.offsetWidth / 10) * 10);
     let y = Math.round(Math.random() * (playGround.offsetHeight / 10) * 10);
@@ -206,16 +206,16 @@ function newTail(){
     let y = parseInt(tail[tail.length - 1].top)
     if(snakeRotateX === 1){
     newTail.style.top = y + "px"
-    newTail.style.left = x - 10 + "px"
+    newTail.style.left = parseInt(tail[tail.length - 1].left) - 10 + "px"
     }else if(snakeRotateX === -1){
         newTail.style.top = y + "px"
-        newTail.style.left = x + 10 + "px"
+        newTail.style.left = parseInt(tail[tail.length - 1].left) + 10 + "px"
     }else if(snakeRotateY === 1){
-        newTail.style.top = y + 10 + "px"
-        newTail.style.left = x + "px"
+        newTail.style.top = parseInt(tail[tail.length - 1].top) - 10 + "px"
+        newTail.style.left = parseInt(tail[tail.length - 1].left) + "px"
     }else if(snakeRotateY === -1){
-        newTail.style.top = y - 10 + "px"
-        newTail.style.left = x + "px"
+        newTail.style.top = parseInt(tail[tail.length - 1].top) + 10 + "px"
+        newTail.style.left = parseInt(tail[tail.length - 1].left) + "px"
     }
     tail.push({
         top:newTail.style.top,
